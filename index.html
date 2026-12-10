@@ -1249,8 +1249,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 <script>
 (function(){
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const LAVA = 'https://app.lava.top/801303618?tabId=products&sort=published';
-const HAS_AD = !!document.getElementById('stellas');
 const G = !!(window.gsap && window.ScrollTrigger && window.SplitText) && !RM;
 if (G){
   gsap.registerPlugin(ScrollTrigger, SplitText, window.DrawSVGPlugin);
@@ -1587,7 +1585,7 @@ document.querySelectorAll('[data-stage]').forEach(el => {
     card.innerHTML = '<div class="q-top"><div class="q-bar"><i style="width:100%"></i></div><span class="q-num">готово</span></div>'+
       '<div class="q-end"><div class="q-score">'+score+'/10</div><p>'+msg+'</p>'+
       '<div class="hero-cta" style="justify-content:center"><button type="button" class="btn btn-ghost" id="qAgain">Пройти ещё раз</button>'+
-      (HAS_AD ? '<a class="btn btn-blue" href="'+LAVA+'" target="_blank" rel="noopener">Ещё 340+ тем на платформе</a>' : '')+'</div></div>';
+      '</div></div>';
     card.querySelector('#qAgain').addEventListener('click',()=>{ i=0; score=0; render(); });
     if (G){ const sc=card.querySelector('.q-score'), o={v:0}; gsap.to(o,{v:score,duration:1.2,ease:'power2.out',onUpdate:()=>sc.textContent=Math.round(o.v)+'/10'}); gsap.from(sc,{scale:.5,duration:.9,ease:'back.out(2)'}); }
   }
@@ -1804,8 +1802,6 @@ function onScroll(){
 let raf=0; addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(()=>{ raf=0; onScroll(); }); },{passive:true});
 addEventListener('resize', onScroll); onScroll();
 
-/* ---------- QR ---------- */
-try { if (window.QRCode && document.getElementById('qr')) new QRCode(document.getElementById('qr'), {text:LAVA, width:170, height:170, colorDark:'#cdbd8c', colorLight:'#1d2027', correctLevel:QRCode.CorrectLevel.M}); } catch(e){}
 })();
 </script>
 
