@@ -550,6 +550,111 @@ footer a:hover{color:var(--gold-hi)}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
 }
 </style>
+<style data-polish>
+/* === phone first: one worker, four shifts. Kraft time cards, a steel time clock, a locker room wall === */
+:root{--wall:url(media/tx-concrete.webp) 0 0/256px;--kraft:url(media/tx-kraft.webp) 0 0/240px;--snap:cubic-bezier(.22,1,.36,1);--card:#262A32;--dim:#9198A4;--muted:#B4BAC4;--kc:#D9BE90;--ki:#2A1D0B;
+  --holes:radial-gradient(circle at 50% 50%,#0c0d10 0 3.5px,transparent 4px) 0 0/16px 16px}
+body{background:var(--wall),#111317}
+body::before{display:none}
+p,li,.cap,.lead,.story p,.t-note,.lk-cap,.q-exp,.fb{hyphens:manual;-webkit-hyphens:manual}
+.top{background:var(--wall),#16181D}
+.node.root::after{display:none}
+.rays,.hook,.ap-tool,.ap-arrow::before,.fl-arrow::before,[data-step="2"] .spark{animation-iteration-count:6}
+@media (max-width:719px){
+  .toc{flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:0 18px 12px;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+  .toc a{padding:12px 14px;font-size:15px}
+  .top-in,.wrap{padding-inline:18px}
+}
+.toc a,.chip,.tags,.brand small,.stage-bar .lbl,.tree-h,.eyebrow,.node small,.leaf small,.t-note,.tk::after,.fr-s small,.lk-tag,.lk-cap,.tl-n small,.hc-top small,.tile,.m-w,.fl-fn small,.story-h span{font-size:14px}
+.stage-bar .lbl,.tree-h,.eyebrow,.fr-s small{letter-spacing:.03em;text-transform:none}
+.brand small,.stage-bar .lbl,.tree-h,.tl-n small,.fr-s small,.tk::after,.story-h span{color:#A9B0BB}
+.eyebrow{color:var(--gold-hi)}
+.dots button,.replay{min-width:46px;height:46px;font-size:16px;border-radius:9px}.replay{width:46px}.replay svg{width:20px;height:20px}
+.toggle{min-height:48px;font-size:16px;padding-inline:18px}
+.btn{min-height:56px;border-radius:10px;transition:transform .15s var(--snap),background .2s,box-shadow .15s}
+.top .btn{min-height:46px;font-size:15px}
+.btn:active,.dots button:active,.toggle:active,.word-b:active,.q-opt:active,.ex-card:active{transform:scale(.97)}
+.btn-blue{box-shadow:inset 0 -4px 0 rgba(16,34,74,.35),inset 0 2px 0 rgba(255,255,255,.45),0 10px 14px -8px rgba(0,0,0,.8)}
+.word-b,.q-opt{min-height:54px;font-size:18px}
+.m-t span,.ex-card span,.fl-clue{font-size:16px}
+.ex-card{min-height:112px}
+section{padding-block:44px}
+
+/* cover: the time clock takes a card, bites it and gives it back */
+.hero{padding-block:18px 40px}
+.hero-grid{gap:16px}
+.hero .chips{margin-bottom:12px!important}.hero .chip:nth-child(3){display:none}
+h1.display{font-size:clamp(37px,10.4vw,72px)}
+.hero-card{background:none;border:0;padding:0;overflow:visible;border-radius:0}
+.hc-top,.hero-card .tiles{display:none}
+.machine{margin:0;padding:0;background:none;border:0;border-radius:0}
+.tclock{position:relative;height:290px}
+.tclock .rack{position:absolute;inset:0 0 118px;overflow:hidden}
+.tc{position:absolute;bottom:-96px;width:25%;height:206px;padding:0 5px}
+.tc>span{position:relative;display:block;height:100%;border-radius:5px 5px 0 0;background:var(--kraft),var(--kc);color:var(--ki);padding:9px 8px;text-align:left;font:700 16px/1.1 var(--sans);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),2px 3px 5px rgba(0,0,0,.55);overflow:hidden}
+.tc>span::after{content:"";position:absolute;left:8px;right:8px;top:104px;bottom:0;background:repeating-linear-gradient(transparent 0 17px,rgba(42,29,11,.4) 17px 18.500px)}
+.tc img{width:100%;height:46px;object-fit:cover;margin-top:7px;filter:sepia(.35)}
+.tc .ic{position:absolute;right:7px;top:8px;width:19px;height:19px}
+.tc u{position:absolute;left:50%;top:88px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#16181D;box-shadow:inset 0 2px 2px #000;opacity:0}
+.tc.done u{opacity:1}
+.clk{position:absolute;left:0;right:0;bottom:0;height:122px;z-index:3;border-radius:10px 10px 14px 14px;background:var(--wall),#3A414D;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -6px 0 rgba(0,0,0,.35),0 14px 18px -8px rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center}
+.clk::before{content:"";position:absolute;left:10px;right:10px;top:9px;height:9px;border-radius:5px;background:#0A0B0D;box-shadow:inset 0 2px 3px #000,0 1px 0 rgba(255,255,255,.2)}
+.clk::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 14px 104px,#AEB6C2 0 4px,transparent 4.500px),radial-gradient(circle at calc(100% - 14px) 104px,#AEB6C2 0 4px,transparent 4.500px)}
+.machine .word{position:absolute;left:0;right:0;bottom:27px;z-index:4;font-size:clamp(50px,14.500vw,66px);text-align:center}
+.machine .swap{position:relative;z-index:2;margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;text-align:left;background:var(--kraft),var(--kc);color:var(--ki);padding:11px 14px 12px;border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 7px 9px -4px rgba(0,0,0,.8)}
+.machine .role{margin:0;background:var(--ki);color:#F6E8C8;font-size:15px;border-radius:5px;padding:8px 10px}
+.machine .role-ex{margin:0;min-height:46px;color:#4A3515;font-size:15.500px;line-height:1.35}.machine .role-ex b{color:var(--ki)}
+.segs{display:none}
+@media (max-width:899px){
+  .hero-grid>div:first-child{display:contents}
+  .hero .chips{order:0}.hero-title{order:1}.hero-card{order:2}.hero-cta{order:3}.hero-lead{order:4}.rocket{order:5}
+  .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .hero .tags{display:none}.hero-card{margin-top:14px}.hero-cta{margin-top:14px;gap:8px}.hero-cta .btn{width:100%}.hero-cta .btn-ghost{min-height:48px}
+  .hero-lead{max-width:none}
+}
+@media (max-width:899px) and (max-height:820px){.tclock{height:236px}.tclock .rack{inset:0 0 104px}.clk{height:108px}.machine .word{bottom:20px}}
+@media (min-width:900px){.hero{padding-block:48px 72px}.tclock{height:420px}.tclock .rack{inset:0 0 150px}.tc{height:320px;bottom:-110px;padding:0 9px}.tc>span{font-size:22px;padding:14px}.tc img{height:84px;margin-top:12px}.tc u{top:148px;width:20px;height:20px;margin-left:-10px}.tc>span::after{top:176px;left:14px;right:14px}.tc .ic{width:26px;height:26px;top:12px;right:12px}.clk{height:156px}.machine .word{font-size:92px;bottom:32px}.machine .role-ex{font-size:18px}.machine .role{font-size:17px}.machine .swap{padding:16px 20px}}
+
+/* shift card on every job */
+.shift{position:relative;height:186px;margin-bottom:26px;padding:12px 12px 12px 92px;background:var(--kraft),var(--kc);color:var(--ki);border-radius:5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 18px -10px rgba(0,0,0,.95);rotate:-1.1deg;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+section:nth-of-type(even) .shift{rotate:.9deg}
+.shift img{width:100%;height:100%;object-fit:cover;border-radius:2px;filter:sepia(.18) contrast(1.04)}
+.shift b{position:absolute;left:14px;top:10px;font:600 74px/1 var(--display)}
+.shift time{position:absolute;left:15px;bottom:14px;font:700 16px/1 var(--sans);white-space:nowrap}
+.shift time::before{content:"";display:block;width:60px;height:42px;margin-bottom:8px;background:repeating-linear-gradient(transparent 0 11px,rgba(42,29,11,.45) 11px 12.500px)}
+.shift i{position:absolute;right:26px;bottom:24px;font:600 38px/1 var(--display);font-style:normal;color:#B3261E;border:4px solid #B3261E;border-radius:6px;padding:5px 12px 9px;background:rgba(240,221,184,.86);rotate:-9deg}
+#bonus .shift time{font-size:15px}
+@media (min-width:900px){.shift{height:300px;padding:18px 18px 18px 168px;margin-bottom:44px}.shift b{font-size:138px;left:26px;top:16px}.shift time{left:28px;bottom:26px;font-size:24px}.shift time::before{width:110px;height:70px}.shift i{font-size:68px;right:48px;bottom:44px;padding:8px 20px 14px}#bonus .shift time{font-size:22px}}
+
+/* stories are notes, stages are steel */
+.story{background:var(--kraft),#EADFC6;color:#2B2415;border:0;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 18px -10px rgba(0,0,0,.95);padding:22px 20px 24px;position:relative}
+.story::before{content:"";position:absolute;left:50%;top:-11px;width:86px;height:25px;margin-left:-43px;background:rgba(238,234,218,.55);rotate:-2deg}
+.story b{color:#1D170B}.story em{color:#1F4F9B}.story .punch{color:#7C3A06}.story-h span{color:#6B5B3A}.story-h .ava{background:#1D2026}
+.story:hover{border-color:transparent}
+.stage,.tree,.card,.frame,.links,.morph,.ex-card,.fl-fn{background-image:url(media/tx-concrete.webp);background-size:256px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 12px 16px -10px rgba(0,0,0,.9)}
+.stage,.tree{background-color:#262A32;border-color:rgba(255,255,255,.1)}
+.rule{border-radius:10px;background:rgba(205,189,140,.13)}
+.tk.hl{background:rgba(205,189,140,.22)}
+.conj .fm{font-size:22px}
+@media (max-width:480px){.line{font-size:23px;row-gap:32px}.line.sm{font-size:21px}.fr-s b{font-size:17px}.w{font-size:15px;padding:6px 6px}.lk-tag{width:22px}.fl-row{grid-template-columns:minmax(0,1fr) 22px minmax(0,1.15fr)}}
+.g-t{font-size:12px;fill:#A9B0BB}
+.tl2 text,.tl2 text.a1,.tl2 text.a2{font-size:14px}
+@media (prefers-reduced-motion:reduce){.tc .x{display:none}}
+body{margin:0}
+.morphs{grid-template-columns:minmax(0,1fr)}
+.tc .ic{display:none}
+.machine .role-ex{min-height:66px;display:block;align-self:center}
+.story{background:linear-gradient(rgba(239,230,208,.62) 0 0),var(--kraft),#EADFC6}
+@media (max-width:480px){[data-stage=futur] .line,[data-stage=f2] .line,[data-stage=pol] .line,[data-stage=ge] .line{min-height:116px}[data-stage=ap] .line,[data-stage=house] .line,[data-stage=wx] .line,[data-stage=vh] .line,[data-stage=nom] .line{min-height:62px}.caps{min-height:76px}}
+@media (max-width:480px){.frame{padding-inline:10px}.fr-s{padding:8px 6px}.fr-s b{font-size:16px}.fr-s small{font-size:13px;letter-spacing:0}.fr-s.mid{flex:1 0 auto;overflow:visible}.fr-s.blue{flex:0 1 auto;min-width:min-content}}
+.machine{position:relative;padding-top:290px}.tclock{position:absolute;top:0;left:0;right:0}.machine>.word{bottom:auto;top:195px}
+@media (max-width:899px) and (max-height:820px){.machine{padding-top:236px}.machine>.word{top:150px}}
+@media (min-width:900px){.machine{padding-top:420px}.machine>.word{top:290px}}
+@media (max-width:480px){.fr-s.mid{flex:1 1 auto;min-width:min-content}.fr-s.blue{flex:0 1 auto}}
+.machine .role{white-space:nowrap}
+@media (max-width:380px){.machine .role{font-size:14px;padding:8px;gap:5px}.frame{padding-inline:7px}.fr-s{padding:8px 4px}.fr-s b{font-size:15px}}
+@media (max-width:899px) and (max-height:820px){.tc{height:192px}}
+</style>
 </head>
 <body>
 
@@ -694,6 +799,7 @@ footer a:hover{color:var(--gold-hi)}
 
 <!-- ================= JOB 1 ================= -->
 <section id="job1">
+  <div class="shift" aria-hidden="true"><img src="media/ph-1.webp" alt="" width="600" height="400" loading="lazy" decoding="async"><b>1</b><time>08:00</time><i>wird</i></div>
   <div class="sec-head reveal">
     <h2><b>Становиться.</b> Самая честная работа</h2>
     <span class="eyebrow">Работа №1 · Vollverb</span>
@@ -789,7 +895,7 @@ footer a:hover{color:var(--gold-hi)}
         <div class="row"><span class="pr">sie / Sie</span><span class="fm">werden</span></div>
       </div>
       <div class="caps">
-        <p class="cap" data-show="0">Будь werden правильным, было бы du werdst, er werdt. Но он не такой.</p>
+        <p class="cap" data-show="0">Будь werden правильным, было бы du werdest, er werdet. Но он не такой.</p>
         <p class="cap" data-show="1">Шаг 1. В единственном числе <b>e меняется на i</b>. Получаем wirdst, wirdt.</p>
         <p class="cap" data-show="2">Шаг 2. У du выпадает d, у er выпадает t. Куда делись, никто не знает. Ушли и не вернулись. <b>du wirst, er wird.</b></p>
       </div>
@@ -824,6 +930,7 @@ footer a:hover{color:var(--gold-hi)}
 
 <!-- ================= JOB 2 : FUTUR I ================= -->
 <section id="job2">
+  <div class="shift" aria-hidden="true"><img src="media/ph-2.webp" alt="" width="600" height="400" loading="lazy" decoding="async"><b>2</b><time>18:00</time><i>werde</i></div>
   <div class="sec-head reveal">
     <h2><b>Будущее.</b> Futur I</h2>
     <span class="eyebrow">Работа №2 · Hilfsverb</span>
@@ -861,7 +968,7 @@ footer a:hover{color:var(--gold-hi)}
       </div>
       <div class="ex reveal">
         <div><span class="de">Ich <mark>werde</mark> in die Schule <mark class="b">gehen</mark>.</span><span>Я пойду в школу.</span></div>
-        <div><span class="de">Sie <mark>wird</mark> eine Prüfung <mark class="b">ablegen</mark>.</span><span>Она сдаст экзамен.</span></div>
+        <div><span class="de">Sie <mark>wird</mark> eine Prüfung <mark class="b">ablegen</mark>.</span><span>Она будет сдавать экзамен.</span></div>
         <div><span class="de">Wir <mark>werden</mark> bald umziehen.</span><span>Мы скоро переедем.</span></div>
       </div>
     </div>
@@ -915,6 +1022,7 @@ footer a:hover{color:var(--gold-hi)}
 
 <!-- ================= JOB 3 : PASSIV ================= -->
 <section id="job3">
+  <div class="shift" aria-hidden="true"><img src="media/ph-3.webp" alt="" width="600" height="400" loading="lazy" decoding="async"><b>3</b><time>23:00</time><i>wurde</i></div>
   <div class="sec-head reveal">
     <h2><b>Пассив.</b> Неважно кто. Важно что</h2>
     <span class="eyebrow">Работа №3 · Hilfsverb</span>
@@ -1002,6 +1110,7 @@ footer a:hover{color:var(--gold-hi)}
 
 <!-- ================= JOB 4 : KONJUNKTIV ================= -->
 <section id="job4">
+  <div class="shift" aria-hidden="true"><img src="media/ph-4.webp" alt="" width="600" height="400" loading="lazy" decoding="async"><b>4</b><time>Sa</time><i>würde</i></div>
   <div class="sec-head reveal">
     <h2><b>Частица “бы”.</b> Konjunktiv II</h2>
     <span class="eyebrow">Работа №4 · Hilfsverb</span>
@@ -1014,7 +1123,7 @@ footer a:hover{color:var(--gold-hi)}
       <div class="caps" style="text-align:center">
         <p class="cap" data-show="0">Исходник. werden.</p>
         <p class="cap" data-show="1">Präteritum. wurde. Уже знакомо.</p>
-        <p class="cap" data-show="2">Падают две точки. <b>würde</b>: это “бы”. У него одна форма и никаких времён.</p>
+        <p class="cap" data-show="2">Падают две точки. <b>würde</b>: это “бы”. Меняются только окончания, как у wurde.</p>
       </div>
     </div>
     <div class="stage reveal" data-stage="pol" data-labels="will|möchte|würde">
@@ -1064,6 +1173,7 @@ footer a:hover{color:var(--gold-hi)}
 
 <!-- ================= BONUS : FUTUR II ================= -->
 <section id="bonus">
+  <div class="shift" aria-hidden="true"><img src="media/ph-5.webp" alt="" width="600" height="400" loading="lazy" decoding="async"><b>+1</b><time>München</time><i>wird</i></div>
   <div class="sec-head reveal">
     <h2><b>Futur II.</b> Название врёт</h2>
     <span class="eyebrow">Бонусная смена</span>
@@ -1161,15 +1271,18 @@ footer a:hover{color:var(--gold-hi)}
 <footer>
   <div class="wrap">
     <a class="brand" href="#top"><img src="media/logo-light.png" alt=""><span><b>Stellas</b><small>немецкий без воды</small></span></a>
-    <span>Telegram: <a href="https://t.me/stellas_d" target="_blank" rel="noopener">@stellas_d</a> · <a href="https://t.me/stellasdeutsch" target="_blank" rel="noopener">@stellasdeutsch</a></span>
+    <span data-ru-only>Telegram: <a href="https://t.me/stellas_d" target="_blank" rel="noopener">@stellas_d</a> · <a href="https://t.me/stellasdeutsch" target="_blank" rel="noopener">@stellasdeutsch</a></span>
   </div>
 </footer>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/DrawSVGPlugin.min.js"></script>
+<script src="assets/gsap-bundle.min.js"></script>
+<script>
+/* line drawing for GSAP without the separate plugin file */
+if (window.gsap && !window.DrawSVGPlugin) window.DrawSVGPlugin = {name:'drawSVG', init:function(t, v){
+  this.t = t; this.L = t.getTotalLength ? t.getTotalLength() + 1 : 0; this.s = t._ds == null ? 1 : t._ds; this.e = parseFloat(v)/100; t.style.strokeDasharray = this.L;
+}, render:function(r, d){ var p = d.s + (d.e - d.s)*r; d.t._ds = p; d.t.style.strokeDashoffset = d.L*(1 - p); }};
+</script>
 <script>
 (function(){
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1715,5 +1828,59 @@ addEventListener('resize', onScroll); onScroll();
 })();
 </script>
 
+<script data-polish>
+(function(){
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  var move = function(){ return !still && window.gsap && window.ScrollTrigger; };
+
+  /* time clock: the card of the active role goes in, is punched and jumps back */
+  (function(){
+    var m = $('.machine'), segs = $$('#roleSegs i'), word = $('.machine .word'); if(!m || segs.length !== 4) return;
+    var C = [['08:00', 'egg'], ['18:00', 'future'], ['23:00', 'crane'], ['Sa', 'bubble']], box = document.createElement('div');
+    box.className = 'tclock'; box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = '<div class="rack">' + C.map(function(c, i){ return '<div class="tc" style="left:' + i*25 + '%"><span>' + c[0] + '<svg class="ic"><use href="#i-' + c[1] + '"/></svg><img src="media/ph-' + (i + 1) + '.webp" alt="" width="600" height="400"><u></u></span></div>'; }).join('') + '</div><div class="clk"></div>';
+    m.insertBefore(box, m.firstChild); box.appendChild(word);
+    var cards = $$('.tc', box), clk = $('.clk', box), last = -1;
+    if(move()) gsap.from(cards, {y:230, duration:.8, stagger:.09, delay:.35, ease:'back.out(1.3)'});
+    function punch(){
+      var k = segs.findIndex(function(s){ return s.classList.contains('on'); }); if(k < 0 || k === last) return; last = k;
+      if(k === 0) cards.forEach(function(c){ c.classList.remove('done'); });
+      if(!move()){ cards[k].classList.add('done'); cards.forEach(function(c, i){ c.style.transform = i === k ? 'translateY(-26px)' : ''; }); return; }
+      cards.forEach(function(c, i){ if(i !== k) gsap.to(c, {y:0, duration:.35, ease:'power2.out', overwrite:true}); });
+      gsap.timeline().to(cards[k], {y:84, duration:.24, ease:'power2.in', overwrite:true})
+        .fromTo(clk, {y:0}, {keyframes:{y:[0, 5, -2, 0]}, duration:.24}).fromTo(word, {y:0}, {keyframes:{y:[0, 6, -2, 0]}, duration:.24}, '<')
+        .add(function(){ cards[k].classList.add('done'); }).to(cards[k], {y:-28, duration:.6, ease:'elastic.out(1,.5)'});
+    }
+    new MutationObserver(punch).observe($('#roleSegs'), {subtree:true, attributes:true, attributeFilter:['class']}); if(!move()) punch(); else gsap.delayedCall(1.2, punch);
+  })();
+
+  /* the verb that leaves for the end of the sentence jumps over the words in between */
+  (function(){
+    if(!move() || !Element.prototype.animate) return;
+    var WHERE = {futur:['2', 'g', 56], conj:[], ap:['2', 'a', 30], vh:['1', 's', 40], wx:['1', 's', 40]};
+    $$('[data-stage]').forEach(function(st){
+      var w = WHERE[st.dataset.stage]; if(!w || !w.length) return;
+      new MutationObserver(function(){ if(st.dataset.step !== w[0]) return; requestAnimationFrame(function(){ var t = $('[data-line] > .tk[data-k="' + w[1] + '"]', st); if(t) t.animate([{translate:'0 0'}, {translate:'0 -' + w[2] + 'px', offset:.45}, {translate:'0 0'}], {duration:720, easing:'ease-in-out'}); }); }).observe(st, {attributes:true, attributeFilter:['data-step']});
+    });
+  })();
+
+  function init(){
+    if(!move()) return;
+    gsap.registerPlugin(ScrollTrigger);
+    /* a new shift: the card slides out of the rack, the verb form is stamped on it */
+    $$('.shift').forEach(function(s, i){
+      var im = $('img', s), st = $('i', s), n = $('b', s);
+      gsap.timeline({scrollTrigger:{trigger:s, start:'top 82%', once:true}}).from(s, {y:90, rotation:i % 2 ? 7 : -7, duration:.8, ease:'back.out(1.4)'}).from(n, {yPercent:40, opacity:0, duration:.4}, .3)
+        .fromTo(st, {scale:2.8, opacity:0, rotation:14}, {scale:1, opacity:1, rotation:0, duration:.3, ease:'power4.in'}, .75).fromTo(s, {x:0}, {keyframes:{x:[0, -4, 3, 0]}, duration:.22}, 1.05);
+      gsap.fromTo(im, {scale:1.22}, {scale:1, ease:'none', scrollTrigger:{trigger:s, start:'top bottom', end:'bottom top', scrub:.4}});
+      s.addEventListener('pointerdown', function(){ gsap.fromTo(st, {scale:2.2, opacity:.2}, {scale:1, opacity:1, duration:.26, ease:'power4.in'}); });
+    });
+    window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+  }
+  try{ init(); }catch(e){ if(window.console) console.warn(e); }
+})();
+</script>
 </body>
 </html>
